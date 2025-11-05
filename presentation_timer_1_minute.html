@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Presentation Timer - 1 Minute</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    #timer {
+      font-size: 64px;
+      color: #333;
+      margin: 20px;
+    }
+    #status {
+      font-size: 24px;
+      color: #777;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🗣️ Presentation Timer</h1>
+  <div id="timer">01:00</div>
+  <div id="status">Ready</div>
+  <button onclick="startTimer()">Start Timer</button>
+
+  <audio id="chime" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+  <script>
+    let timer;
+    let duration = 60;
+    const display = document.getElementById('timer');
+    const status = document.getElementById('status');
+    const chime = document.getElementById('chime');
+
+    function formatTime(sec) {
+      const minutes = Math.floor(sec / 60).toString().padStart(2, '0');
+      const seconds = (sec % 60).toString().padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function playChime() {
+      chime.play();
+    }
+
+    function startTimer() {
+      let timeLeft = duration;
+      status.textContent = "⏳ Timer running...";
+      display.textContent = formatTime(timeLeft);
+
+      timer = setInterval(() => {
+        timeLeft--;
+        display.textContent = formatTime(timeLeft);
+
+        if (timeLeft === 10) {
+          status.textContent = "🔔 10 seconds remaining!";
+          playChime();
+        } else if (timeLeft === 0) {
+          clearInterval(timer);
+          display.textContent = "00:00";
+          status.textContent = "✅ Time's up!";
+          playChime();
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
